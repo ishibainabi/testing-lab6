@@ -19,7 +19,7 @@ test('TC-01: вход и выход из учебного пространств
 
   // 4. Проверяем успешный вход
   await expect(
-    page.getByRole('button', { name: 'Выйти' })
+    page.getByRole('button', { name: 'Несуществующая кнопка' })
   ).toBeVisible();
 
   // 5. Выполняем выход
