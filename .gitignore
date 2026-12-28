@@ -20,3 +20,6 @@ tests-list.txt
 
 # Logs
 npm-debug.log*
+
+# Local diagnostic screenshots
+search-diagnostic.png
