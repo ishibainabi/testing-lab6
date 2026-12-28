@@ -4,7 +4,8 @@ async function resetWorkspace(request: APIRequestContext) {
 
   expect(response.status()).toBe(204);
 }
-import { test, expect, APIRequestContext } from '@playwright/test';
+import { test, expect } from '@playwright/test';
+import { studentName, studentGroup } from './test-data';
 
 test('TC-04: нельзя добавить рюкзаков больше доступного остатка при непустой корзине', async ({ page }) => {
 
@@ -12,10 +13,10 @@ test('TC-04: нельзя добавить рюкзаков больше дос�
   await page.goto('/');
 
   await page.getByRole('textbox', { name: 'ФИО' })
-    .fill('Каюрина Кристина Андреевна');
+    .fill(studentName);
 
   await page.getByRole('textbox', { name: 'Группа' })
-    .fill('БАС2303');
+    .fill(studentGroup);
 
   await page.getByRole('button', { name: 'Войти в магазин' }).click();
 
@@ -96,7 +97,5 @@ test('TC-04: нельзя добавить рюкзаков больше дос�
     page.getByRole('link', { name: 'Рюкзак' })
   ).toHaveCount(0);
 
-  console.log('Корзина после проверки:');
-  console.log(await page.locator('body').innerText());
 
 });

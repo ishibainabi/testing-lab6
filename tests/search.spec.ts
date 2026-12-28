@@ -3,7 +3,8 @@ async function resetWorkspace(request: APIRequestContext) {
 
   expect(response.status()).toBe(204);
 }
-import { test, expect, APIRequestContext } from '@playwright/test';
+import { test, expect } from '@playwright/test';
+import { studentName, studentGroup } from './test-data';
 
 
 test('TC-02: поиск товаров по фрагменту названия', async ({ page }) => {
@@ -11,10 +12,10 @@ test('TC-02: поиск товаров по фрагменту названия'
 
   // Вход в магазин
   await page.getByRole('textbox', { name: 'ФИО' })
-    .fill('Каюрина Кристина Андреевна');
+   .fill(studentName);
 
   await page.getByRole('textbox', { name: 'Группа' })
-    .fill('БАС2303');
+ .fill(studentGroup);
 
   await page.getByRole('button', { name: 'Войти в магазин' }).click();
 

@@ -5,9 +5,7 @@ async function resetWorkspace(request: APIRequestContext) {
 }
 
 import { test, expect, Page } from '@playwright/test';
-
-const fio = 'Каюрина Кристина Андреевна';
-const group = 'БАС2303';
+import { studentName, studentGroup } from './test-data';
 
 type Order = {
   id: string;
@@ -31,8 +29,8 @@ type Order = {
 async function login(page: Page) {
   await page.goto('/');
 
-  await page.getByRole('textbox', { name: 'ФИО' }).fill(fio);
-  await page.getByRole('textbox', { name: 'Группа' }).fill(group);
+await page.getByRole('textbox', { name: 'ФИО' }).fill(studentName);
+await page.getByRole('textbox', { name: 'Группа' }).fill(studentGroup);
 
   await page.getByRole('button', { name: 'Войти в магазин' }).click();
 

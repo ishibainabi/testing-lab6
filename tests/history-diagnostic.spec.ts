@@ -6,15 +6,13 @@ async function resetWorkspace(request: APIRequestContext) {
 }
 
 import { test, expect } from '@playwright/test';
-
-const fio = 'Каюрина Кристина Андреевна';
-const group = 'БАС2303';
+import { studentName, studentGroup } from './test-data';
 
 test('Диагностика GET-запроса истории заказов', async ({ page }) => {
   await page.goto('/');
 
-  await page.getByRole('textbox', { name: 'ФИО' }).fill(fio);
-  await page.getByRole('textbox', { name: 'Группа' }).fill(group);
+  await page.getByRole('textbox', { name: 'ФИО' }).fill(studentName);
+  await page.getByRole('textbox', { name: 'Группа' }).fill(studentGroup);
 
   await page.getByRole('button', {
     name: 'Войти в магазин'
@@ -35,10 +33,7 @@ test('Диагностика GET-запроса истории заказов', 
 
   const response = await responsePromise;
 
-  console.log('URL запроса:', response.url());
-  console.log('HTTP-статус:', response.status());
-  console.log('Тело ответа:');
-  console.log(await response.text());
+console.log('HTTP-статус GET /api/v1/orders:', response.status());
 
-  expect(response.status()).toBe(200);
+expect(response.status()).toBe(200);
 });
